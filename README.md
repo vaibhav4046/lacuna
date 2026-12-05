@@ -22,7 +22,6 @@ sentence it came from, preserves corrections instead of silently overwriting
 history, exposes unresolved conflicts, and abstains when the evidence cannot
 support an answer.
 
-It was built for **Hack Hydra 2026, Track 03: Memory and Context Retrieval**.
 The project is open source under Apache-2.0.
 
 ## Try the failure cases first
@@ -83,6 +82,7 @@ to inspect the product and run the tests without a token or external service.
 git clone https://github.com/vaibhav4046/lacuna.git
 cd lacuna
 npm ci
+npm --prefix web ci
 npm test
 npm run typecheck
 npm run serve:snapshot
@@ -186,6 +186,11 @@ official LongMemEval answer/judge score.
 - The public preview is read-only; authenticated workspace writes have separate auth and CSRF boundaries.
 - The Cloud and self-hosted HydraDB adapters must not be described as the same execution path.
 - The exact current test status, including the worker-thread parser isolation flake observed on some serial runs, is recorded in [V10_RELEASE_STATUS.md](docs/V10_RELEASE_STATUS.md).
+
+## Background
+
+Lacuna was built for **Hack Hydra 2026, Track 03: Memory and Context Retrieval**.
+The hackathon-era working notes are kept in [docs/history/](docs/history/).
 
 ## Contributing
 

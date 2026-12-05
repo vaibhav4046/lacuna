@@ -361,7 +361,7 @@ npx vitest run tests/unit        Test Files 48 passed (48)
 npx tsx scripts/copy-lint.ts     47 files scanned, 0 findings.
 ```
 
-All three match [RELEASE_GATE.md](../RELEASE_GATE.md) exactly. The seven stderr
+All three match [RELEASE_GATE.md](history/RELEASE_GATE.md) exactly. The seven stderr
 lines the README predicts appeared and are error-path assertions.
 
 The benchmark artifact is real and it is self-critical in a way that is rare.

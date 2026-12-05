@@ -13,7 +13,7 @@ import { Devtools, debuggerUrl, fail, findChrome, freePort, wait } from './lib/d
  *   npm run audit:routes
  *   npm run audit:routes -- https://lacuna-five.vercel.app
  *
- * `RELEASE_GATE.md` claimed no console errors across the application routes and
+ * `docs/history/RELEASE_GATE.md` claimed no console errors across the application routes and
  * had nothing behind the claim except somebody having looked. That is the one
  * kind of entry the gate is not allowed to contain, because a person looking at
  * eighteen screens once is exactly the check that quietly stops happening.

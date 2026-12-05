@@ -3423,6 +3423,6 @@ of them is missing, whatever vitest concluded. Proven to fail: pointed at a
 directory containing one failing test it exits 1 and says so.
 
 This is the most dangerous defect found in the project, and it was not in the
-product. Every count quoted in `RELEASE_GATE.md`, in the README and in the
+product. Every count quoted in `docs/history/RELEASE_GATE.md`, in the README and in the
 video's claim map was true only when the run got lucky. They are now quoted
 from a run that verified its own completeness.

@@ -467,4 +467,4 @@ not a relaxation of I2.
   and where a second definition exists.
 - [docs/HARNESS_CONFORMANCE_MATRIX.md](HARNESS_CONFORMANCE_MATRIX.md), what
   exists against the specified harness.
-- [RELEASE_GATE.md](../RELEASE_GATE.md), the gates and their commands.
+- [RELEASE_GATE.md](history/RELEASE_GATE.md), the gates and their commands.

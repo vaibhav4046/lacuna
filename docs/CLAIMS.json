@@ -746,7 +746,7 @@
       },
       "evidence": [
         "DECISIONS.md",
-        "NEEDS_VAIBHAV.md",
+        "docs/history/NEEDS_VAIBHAV.md",
         "scripts/hydra-node.sh"
       ],
       "reproduce": "bash scripts/hydra-node.sh stop && mv /var/lib/lacuna/hydradb/store /var/lib/lacuna/hydradb/store.wedged-$(date +%Y%m%d) && bash scripts/hydra-node.sh start && npm run ingest",
@@ -761,10 +761,10 @@
       "evidence": [
         ".gitignore",
         "docs/THREAT_MODEL.md",
-        "NEEDS_VAIBHAV.md"
+        "docs/history/NEEDS_VAIBHAV.md"
       ],
       "reproduce": "git grep -Ein 'sk-[a-z0-9]{20}|xi-api-key|gsk_' -- . || true; git log --all -p | grep -Ein 'sk-[a-z0-9]{20}|xi-api-key|gsk_' || echo 'no committed-history hits'",
-      "caveat": "Ignored local environment files are outside this tracked-content claim. Two vendor keys exist in a gitignored .env.local on the author's machine and no code here reads either; they should be revoked once the submission window closes. NEEDS_VAIBHAV.md item 8."
+      "caveat": "Ignored local environment files are outside this tracked-content claim. Two vendor keys exist in a gitignored .env.local on the author's machine and no code here reads either; they should be revoked once the submission window closes. docs/history/NEEDS_VAIBHAV.md item 8."
     },
     {
       "id": "prompt-injection-surface",

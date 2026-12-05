@@ -414,7 +414,7 @@ cases against the live node.
 One consequence is worth naming rather than leaving for a judge to find. The
 corpus ships its claims as annotations, so Lacuna is not extracting claims from
 free text. That is deliberate and it is now written into
-[PLAN.md](PLAN.md#what-is-deliberately-not-being-built). The thesis is about what
+[docs/history/PLAN.md](docs/history/PLAN.md#what-is-deliberately-not-being-built). The thesis is about what
 a memory does with claims once it has them, which is where the abstention
 question lives. Bolting a fallible extractor onto the front would make every
 number in the benchmark a measurement of the extractor instead.
@@ -603,7 +603,7 @@ nodes in the graph that this plan did not write:
 ```
 
 Round-numbered ids and no key at all: leftovers from the hand-run shape probes
-that produced ADR 0002 and the `restart-1` probe in STATE.md. Lacuna derives every
+that produced ADR 0002 and the `restart-1` probe in docs/history/STATE.md. Lacuna derives every
 id from a canonical key and stores that key on the node, so nothing it writes can
 look like this. Eleven nodes with nothing to cite would have reached retrieval as
 records, and no amount of re-ingesting would have removed them.
@@ -955,7 +955,7 @@ harness, while every baseline runs in process against arrays already in memory.
 
 So the column stays, because a query path that talks to a database over a
 network should not be able to hide that it does, but nothing is claimed from
-it beyond the order of magnitude. `STATE.md` quotes both runs rather than the
+it beyond the order of magnitude. `docs/history/STATE.md` quotes both runs rather than the
 flattering one. A judge who reruns the harness will get a third number, and
 should: that is what the column is like.
 
@@ -1626,7 +1626,7 @@ bookmark sgk:1:6c6f63616c:64656661756c74:63656c6c2d30:5721
 Moving a store aside is a reset. It does not patch `object_store`, it does not
 make the collector run, and the new store is on the same backend as the one that
 wedged, so it should be expected to wedge again. That is why this is written into
-NEEDS_VAIBHAV.md as an operational blocker rather than closed here: anything that
+docs/history/NEEDS_VAIBHAV.md as an operational blocker rather than closed here: anything that
 has to stay up for longer than a demo needs a real object store, not this note.
 
 Both failed stores are kept: `store.wedged-20260814` from D-054 and
@@ -1675,9 +1675,9 @@ evidence rather than an assertion that nothing happened.
 **The ledger the ultimatum asks for is two new files, not six.** The requested
 set was STATE, BLOCKERS, REQUIREMENTS_MATRIX, CLAIMS, EVIDENCE_INDEX and an ADR
 directory. Four of those already exist here under other names and would be worse
-duplicated than referenced: `STATE.md` is at the root and is the state file,
-`docs/RULES_MATRIX.md` is the requirements matrix, `NEEDS_VAIBHAV.md` and the
-operational sections of STATE.md are the blocker list, and this file is the ADR
+duplicated than referenced: `docs/history/STATE.md` (originally at the root) is the state file,
+`docs/RULES_MATRIX.md` is the requirements matrix, `docs/history/NEEDS_VAIBHAV.md` and the
+operational sections of docs/history/STATE.md are the blocker list, and this file is the ADR
 directory with the decisions in one readable sequence instead of one file each.
 Only two were genuinely missing and both are now written: `docs/CLAIMS.json`,
 which is every public claim with the capability state and data state behind it,
@@ -1963,7 +1963,7 @@ sentence. Locally, `npm run snapshot:verify` replays all sixty gold questions
 against the shipped snapshot: 60 questions, 0 answer mismatches, 0 wrong
 verdicts. Transcripts and the tree they measured are in
 `artifacts/verification/2026-08-14f/`. The README, `docs/EVIDENCE_INDEX.md`,
-`STATE.md` and the `deployment` claim in `docs/CLAIMS.json` now cite this
+`docs/history/STATE.md` and the `deployment` claim in `docs/CLAIMS.json` now cite this
 run.
 
 **What this does not prove.** No live HydraDB node is behind the URL, no
@@ -2024,7 +2024,7 @@ now printed as 42.2. Latency is the one column a re-run cannot reproduce:
 Lacuna's p50 came out at 80.3ms against the previous run's 243.4ms, on the
 same code and the same graph, and the documents that quoted 243.4ms now
 quote the run that actually sits in `artifacts/bench/report.txt`. The
-three-run history (188.1, 243.4, 80.3) is stated in STATE.md rather than
+three-run history (188.1, 243.4, 80.3) is stated in docs/history/STATE.md rather than
 smoothed over; earlier records that name the superseded figures are dated
 and stand as written.
 

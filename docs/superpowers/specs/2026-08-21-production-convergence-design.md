@@ -433,7 +433,7 @@ connector, onboarding, MCP, voice, and health gates against that deployment.
 Promote the canonical alias only when every gate passes. If a production-only
 failure appears, roll the alias back before diagnosis.
 
-After promotion, update `STATE.md`, the capability matrix, claim registry, and
+After promotion, update `docs/history/STATE.md`, the capability matrix, claim registry, and
 submission evidence so they match the deployed behavior. Catalogue states move
 only for connectors proven on the promoted deployment.
 

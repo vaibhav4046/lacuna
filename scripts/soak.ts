@@ -11,7 +11,7 @@ import { parseVia } from '../src/retrieval/index.js';
  *   npm run soak -- https://lacuna-five.vercel.app 12 400
  *
  * Everything else in this repository measures correctness one question at a
- * time. `JUDGE_SCORECARD.md` names the gap this closes in its own words:
+ * time. `docs/history/JUDGE_SCORECARD.md` names the gap this closes in its own words:
  * nothing here had been run under concurrency, so every latency figure was a
  * figure for a system with one user. That is the easiest kind of number to
  * publish and the least honest.

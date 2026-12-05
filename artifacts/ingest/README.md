@@ -229,7 +229,7 @@ key and stores that key on the node, so nothing it writes can look like this.
 These are left over from the hand-run shape probes that produced
 [ADR 0002](../../docs/adr/0002-temporal-evidence-graph.md), whose transcript
 records the same ids, and from the `restart-1` probe quoted in
-[STATE.md](../../STATE.md).
+[docs/history/STATE.md](../../docs/history/STATE.md).
 
 They are worth keeping in this record rather than quietly deleting, because
 they are the exact failure the census exists to catch. Eleven nodes with no key

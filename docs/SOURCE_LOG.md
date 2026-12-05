@@ -162,7 +162,7 @@ than assumed, and so nobody shortens the build by a day for the wrong reason.
 
 The organizer rules also say every schedule change and extension is announced in
 Discord first. That channel is not being watched from here, which is why joining
-it is item 1 in [NEEDS_VAIBHAV.md](../NEEDS_VAIBHAV.md).
+it is item 1 in [docs/history/NEEDS_VAIBHAV.md](history/NEEDS_VAIBHAV.md).
 
 ## Benchmarks
 

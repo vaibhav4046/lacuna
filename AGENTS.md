@@ -7,7 +7,7 @@ Conventions for anyone, human or agent, making changes here.
 **Nothing in this repository may describe something that does not exist.** No
 aspirational README, no placeholder benchmark number, no screenshot of a mockup
 presented as a running product. If a thing is not built, it is listed as not
-built. [STATE.md](STATE.md) is the current truth.
+built. [docs/history/STATE.md](docs/history/STATE.md) is the current truth.
 
 This is a project about a memory system that refuses to answer when it does not
 know. A repository that overstates itself would be an argument against its own

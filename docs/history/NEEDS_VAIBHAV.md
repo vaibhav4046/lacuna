@@ -2,7 +2,7 @@
 
 Only things that genuinely require the owner: credentials, login approval, paid
 actions, irreversible actions, publishing, or an organizer-only clarification.
-Everything else gets decided and recorded in [DECISIONS.md](DECISIONS.md)
+Everything else gets decided and recorded in [DECISIONS.md](../../DECISIONS.md)
 instead of landing here.
 
 Nothing on this list blocks the build. Independent work continues while these
@@ -75,7 +75,7 @@ Status values: `open`, `done`, `dropped`.
   The identity was rewritten across all 42 commits instead. Dates, messages,
   parentage and file content were all verified byte identical on both sides, the
   first commit is still `2026-08-12 21:22:04 +0100`, and the full record with its
-  checks is D-050 in [DECISIONS.md](DECISIONS.md). GitHub now reports exactly one
+  checks is D-050 in [DECISIONS.md](../../DECISIONS.md). GitHub now reports exactly one
   author address on the repository, the noreply one.
 - **Nothing here needs you any more.** The one thing worth knowing is that hashes
   cited in the documentation moved, and D-050 carries the before and after map.
@@ -111,7 +111,7 @@ Status values: `open`, `done`, `dropped`.
 - **Status:** open
 - **Why it needs you:** final submission is irreversible and is your
   confirmation to make.
-- **What you get from me:** delivered, at [docs/SUBMISSION.md](docs/SUBMISSION.md).
+- **What you get from me:** delivered, at [docs/SUBMISSION.md](../SUBMISSION.md).
   All ten fields the form asks for, written out and checked against the code
   rather than from memory, plus a pre-submit checklist. Nine are ready to paste,
   including the repository link, which is now live as well as written:
@@ -140,7 +140,7 @@ Status values: `open`, `done`, `dropped`.
   the store's own graph in 2,918ms.
 - **What is still yours:** open the URL in a logged-out browser on the day you
   submit, same as the other links, and paste it into form field 5 per
-  [docs/SUBMISSION.md](docs/SUBMISSION.md).
+  [docs/SUBMISSION.md](../SUBMISSION.md).
 
 ## 6. The local graph store wedges, and the fix is a reset
 
@@ -153,7 +153,7 @@ Status values: `open`, `done`, `dropped`.
   filesystem backend does not implement. The remedy is to stop the node, move
   the store aside and re-ingest, which takes about 90 seconds and loses whatever
   was in it. Full detail, with the exact error and the pinned crate versions, is
-  D-058 in [DECISIONS.md](DECISIONS.md).
+  D-058 in [DECISIONS.md](../../DECISIONS.md).
 - **Why this is not just a bug report.** Moving a store aside is a reset. The
   replacement runs on the same backend as the one that wedged, so it should be
   expected to wedge again. Nothing in this repository can fix that, because the
@@ -234,7 +234,7 @@ Status values: `open`, `done`, `dropped`.
   hosted API, an SDK or a key. Line 331 says "Build a project using the HydraDB
   open-source repo" and line 255 asks the submission to explain "How the
   project uses the HydraDB Open Source Repo". Lacuna builds that repo from the
-  commit pinned in [docs/SOURCE_LOG.md](docs/SOURCE_LOG.md) and talks to the
+  commit pinned in [docs/SOURCE_LOG.md](../SOURCE_LOG.md) and talks to the
   node it runs, which is the thing the rules ask about. Swapping a working
   local integration for a hosted one nobody asked for would trade verified
   evidence for a service call.
@@ -255,7 +255,7 @@ Status values: `open`, `done`, `dropped`.
 ## Not escalated, decided instead
 
 Recorded here so it is visible that they were considered and not silently
-skipped. Full reasoning in [DECISIONS.md](DECISIONS.md).
+skipped. Full reasoning in [DECISIONS.md](../../DECISIONS.md).
 
 - **Where to build.** `D:\project\lacuna`, a fresh repository. `D:\` itself is
   your whole drive with ~38 unrelated projects in it, including the

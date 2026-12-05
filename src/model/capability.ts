@@ -42,7 +42,7 @@ const CAPABILITY_MEANINGS: Readonly<Record<CapabilityState, string>> = {
   VERIFIED: 'It runs and has been exercised end to end in this repository, with '
     + 'the command and its output committed.',
   BLOCKED: 'It cannot proceed without something outside this repository. The '
-    + 'missing thing is named in NEEDS_VAIBHAV.md.',
+    + 'missing thing is named in docs/history/NEEDS_VAIBHAV.md.',
   REMOVED: 'It existed and was taken out. Kept in the list so a reader who '
     + 'remembers it is told what happened.',
 };

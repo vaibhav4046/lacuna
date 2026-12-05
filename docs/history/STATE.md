@@ -2,7 +2,7 @@
 
 Updated 2026-08-22. This file describes the accepted V10 product tree and its
 current production deployment. The current handoff is
-[`docs/V10_RELEASE_STATUS.md`](docs/V10_RELEASE_STATUS.md); V8 matrices remain
+[`docs/V10_RELEASE_STATUS.md`](../V10_RELEASE_STATUS.md); V8 matrices remain
 dated evidence.
 
 The accepted production deployment remains `dpl_6f9rhpqCTsdDcyvoR5VN489nP1vF`.
@@ -137,5 +137,5 @@ capabilities. Nothing has been submitted or uploaded.
 
 Do not submit the hackathon form and do not upload or publish the final video.
 Those are owner actions. Draft answers and an acceptance checklist are in
-[`docs/SUBMISSION_FINAL.md`](docs/SUBMISSION_FINAL.md) and
-[`docs/SUBMISSION_CHECKLIST.md`](docs/SUBMISSION_CHECKLIST.md).
+[`docs/SUBMISSION_FINAL.md`](../SUBMISSION_FINAL.md) and
+[`docs/SUBMISSION_CHECKLIST.md`](../SUBMISSION_CHECKLIST.md).

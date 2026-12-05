@@ -53,7 +53,7 @@ before any screen.
 
   Probing a shape is not the same as shipping it. `algo.SPpaths` worked and is
   deliberately not on the answer path; see
-  [docs/HYDRADB_INTEGRATION.md](docs/HYDRADB_INTEGRATION.md) for what actually
+  [docs/HYDRADB_INTEGRATION.md](../HYDRADB_INTEGRATION.md) for what actually
   ships and why.
 - Anything the subset refuses gets recorded and designed around the same day
 
@@ -118,7 +118,7 @@ for.
   extractor in front of the pipeline would put a fallible component between the
   input and every number in the benchmark, and the benchmark would then be
   measuring the extractor. The thesis is about what a memory does with claims
-  once it has them. See [D-016](DECISIONS.md).
+  once it has them. See [D-016](../../DECISIONS.md).
 - A multi-tenant deployment story.
 - An ingestion connector for real chat products.
 

@@ -20,7 +20,7 @@ Status of each mitigation is tracked honestly:
   [artifacts/cypher-probe/](../artifacts/cypher-probe/README.md). Lacuna's own
   code still has to use it correctly, so this is a floor and not a finish.
 
-[STATE.md](../STATE.md) is the authority on what exists.
+[docs/history/STATE.md](history/STATE.md) is the authority on what exists.
 
 ## What is being protected
 

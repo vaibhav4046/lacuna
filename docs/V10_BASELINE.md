@@ -52,7 +52,7 @@ baseline rerun records its exact command results here after completion.
 
 `artifacts/release/current.json` still describes an older accepted deployment
 and an older 173.5-second film. It must not be used as the V10 release manifest
-until regenerated from the frozen V10 candidate. `STATE.md` already labels the
+until regenerated from the frozen V10 candidate. `docs/history/STATE.md` already labels the
 stable URL as the last accepted V8 deployment rather than the local candidate.
 
 ## V10 baseline gate status

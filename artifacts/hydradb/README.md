@@ -48,7 +48,7 @@ Its exact value varies between runs and is not part of any assertion.
 ## Reproducing this
 
 Follow upstream `AGENTS.md` steps 3 to 8. Two things about this machine are worth
-knowing before you do, both recorded in [../../STATE.md](../../STATE.md):
+knowing before you do, both recorded in [../../docs/history/STATE.md](../../docs/history/STATE.md):
 
 1. `just` shebang recipes fail under WSL2 unless `XDG_RUNTIME_DIR` is unset or
    `--tempdir` is passed.

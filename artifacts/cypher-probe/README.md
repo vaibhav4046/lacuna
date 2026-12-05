@@ -1,6 +1,6 @@
 # Cypher subset probe evidence
 
-[PLAN.md](../../PLAN.md) names the riskiest assumption in this project: "does
+[docs/history/PLAN.md](../../docs/history/PLAN.md) names the riskiest assumption in this project: "does
 HydraDB's Cypher subset actually express the queries this design needs". This
 directory is the answer, produced by executing 162 probes against a live node
 instead of reading the compatibility document again.

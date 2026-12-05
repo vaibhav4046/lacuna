@@ -10,7 +10,7 @@ against the thing it describes. Where a judge could not check something, the
 judge says so.
 
 This document is for the builder. It is blunt on purpose and it is not the
-project's own scorecard; [JUDGE_SCORECARD.md](../JUDGE_SCORECARD.md) is, and two
+project's own scorecard; [docs/history/JUDGE_SCORECARD.md](history/JUDGE_SCORECARD.md) is, and two
 of its lines are among the findings.
 
 **The working tree moved during this review.** `artifacts/route-audit/routes.json`
@@ -179,7 +179,7 @@ engineering. It is also the thing that proves the cloud path does not need a
 graph engine to produce the same answer.
 
 Even on the node, the walk is a hand-rolled breadth-first loop issuing one
-`dependentsOf` query per frontier node. STATE.md already records that
+`dependentsOf` query per frontier node. docs/history/STATE.md already records that
 `algo.SPpaths` was probed and is not on the answer path.
 
 ### Weaknesses
@@ -258,7 +258,7 @@ eighteen sidebar entries are permanently empty.
 
 **`/demo/models`.** `/api/demo/models` returns `[]` and `/api/demo/model` returns
 `{"label":"NOT CONFIGURED"}`. This directly contradicts
-[JUDGE_SCORECARD.md](../JUDGE_SCORECARD.md), which says "the model router has one
+[docs/history/JUDGE_SCORECARD.md](history/JUDGE_SCORECARD.md), which says "the model router has one
 real provider configured".
 
 **No 404 anywhere.** [web/src/App.tsx](../web/src/App.tsx) ends
@@ -373,7 +373,7 @@ parts is worth is in the artifact, not just the prose.
 
 ### A number no artifact supports
 
-[JUDGE_SCORECARD.md](../JUDGE_SCORECARD.md), product completeness section:
+[docs/history/JUDGE_SCORECARD.md](history/JUDGE_SCORECARD.md), product completeness section:
 "Twenty-six routes, all reachable." Nothing produces 26.
 [artifacts/route-audit/routes.json](../artifacts/route-audit/routes.json) records
 `"routes": 23` both before and after its 08:41 rewrite.
@@ -410,7 +410,7 @@ The gates are real; the pin is wrong.
 "**skips rather than fails** when no node answers", in bold, as the reason the
 number means something. All four files under `tests/contract/` say the opposite
 in their own headers: "A missing node is a failure, not a skip." So do
-`RELEASE_GATE.md` ("none skipped") and `STATE.md`. The document is right about
+`RELEASE_GATE.md` ("none skipped") and `docs/history/STATE.md`. The document is right about
 the number and wrong about the property that makes it worth anything.
 
 The same file is two revisions behind: it records 893 unit tests over 39 files
@@ -421,7 +421,7 @@ the live number is a fourth reading of the same suite.
 ### The claims ledger has three entries production disproves
 
 [docs/CLAIMS.json](CLAIMS.json) is described as "Every claim this project makes
-about itself" and is guarded by `tests/unit/claims.test.ts`, which STATE.md
+about itself" and is guarded by `tests/unit/claims.test.ts`, which docs/history/STATE.md
 correctly says checks that evidence paths exist and not what they contain. Three
 entries marked `VERIFIED`:
 
@@ -479,7 +479,7 @@ record `same: true` rather than the three envelopes that were compared.
 | CRITICAL | README describes the deployment as a recorded snapshot. It is live off HydraDB Cloud. | Rewrite that section. Six sentences, no code, no redeploy. |
 | HIGH | Three `VERIFIED` entries in `docs/CLAIMS.json` are disproved by curl and by `package.json`. | Edit the three entries. The ledger is the project's honesty mechanism and a judge who tests one entry tests the mechanism. |
 | HIGH | `docs/EVIDENCE_INDEX.md` says the contract suite skips when the node is down. The code says it fails. | One word. |
-| HIGH | `JUDGE_SCORECARD.md` says there is no soak evidence and that the model router has one provider configured. Both are false as of today. | Two lines. |
+| HIGH | `docs/history/JUDGE_SCORECARD.md` says there is no soak evidence and that the model router has one provider configured. Both are false as of today. | Two lines. |
 | MEDIUM | "Twenty-six routes" has no artifact. | Say 23, and cite `artifacts/route-audit/routes.json`. |
 | MEDIUM | `npm run status` does not exist; `v7-freeze` is `e1293e8`, not `942de9e`; three documents give three unit counts. | Fix the command name, fix the hash, and quote the live number in all three. |
 | MEDIUM | The route audit counts `/docs` as a passing route. `/docs` is not a route; `<Route path="*">` in `web/src/App.tsx` redirects it to the landing page, which is why its `textLength` is 8263, byte-identical to `/`. The audit cannot tell a route from a fallback, so widening it from 46 checks to 207 widened the same blind spot nine ways. Still true in the 08:41 rewrite of `routes.json`. | Assert a per-route distinguishing string in `scripts/route-audit.ts`, or drop `/docs` from `APP_ROUTES`. |
@@ -569,7 +569,7 @@ cookie reads the single corpus regardless of session or workspace. This is
 disclosed in `docs/ARCHITECTURE_FINAL.md` ("The kernel itself has no workspace
 parameter. One store holds one corpus, and every question reads all of it") and
 it is a defensible design for a one-corpus demo. It does mean
-`JUDGE_SCORECARD.md`'s "A cross-tenant read. Tested, and the workspace scope is
+`docs/history/JUDGE_SCORECARD.md`'s "A cross-tenant read. Tested, and the workspace scope is
 server-side" is true of `/api/workspace/*` and not of the answer endpoint.
 
 **MEDIUM. Workspace name is the authorization check.** `#viewFor` in
@@ -614,7 +614,7 @@ the API sets no CORS header, which is the half that matters.
 | Severity | Finding | Smallest fix |
 |---|---|---|
 | HIGH | No CSP and no frame protection on production, while three documents publish a strict CSP as shipped. | Two moves, and they are different sizes. Add `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff` to a `headers` block in `vercel.json`: near-zero risk. A full CSP for a React SPA needs `style-src 'unsafe-inline'` because the components use inline style objects, and needs testing: do that after the deadline. Retire the CSP claims in `CLAIMS.json` and `EVIDENCE_INDEX.md` today regardless. |
-| MEDIUM | `/api/ask` has no workspace scope, contradicting the scorecard. | Change one sentence in `JUDGE_SCORECARD.md`. Do not add scoping today; it would break `/judge`. |
+| MEDIUM | `/api/ask` has no workspace scope, contradicting the scorecard. | Change one sentence in `docs/history/JUDGE_SCORECARD.md`. Do not add scoping today; it would break `/judge`. |
 | MEDIUM | Workspace name doubles as the demo authorization check. | Leave it. Note it in `ARCHITECTURE_FINAL.md` beside the paragraph that already describes the mechanism. |
 | MEDIUM | No `.catch` on the promise in `api/index.ts`. | One `.catch` writing a 500. Three lines, but it needs a redeploy, which is the actual risk today. |
 | LOW | Comment says scrypt, code is argon2id. | One word. |
@@ -646,7 +646,7 @@ the snapshot code is dead on the deployment. *Reason: it is six sentences of
 prose, it cannot break anything, and it currently costs marks on three of the
 five judging dimensions at once.*
 
-**2. `JUDGE_SCORECARD.md` contains two statements that are false as of today.**
+**2. `docs/history/JUDGE_SCORECARD.md` contains two statements that are false as of today.**
 HIGH, Judges 3 and 5. It says "No load or soak evidence: nothing here has been
 run under concurrency" while `artifacts/soak/soak.json` exists and
 `RELEASE_GATE.md` gates it, and it says "the model router has one real provider
@@ -686,7 +686,7 @@ actually about.*
 
 **5. `docs/EVIDENCE_INDEX.md` says the contract suite skips when no node answers.
 The code says it fails.** HIGH, Judge 5. All four files under `tests/contract/`
-carry the opposite in their headers, and so do `RELEASE_GATE.md` and `STATE.md`.
+carry the opposite in their headers, and so do `RELEASE_GATE.md` and `docs/history/STATE.md`.
 *Reason: one word, and it is bolded as the reason a number is trustworthy.*
 
 **6. Retire the CSP claims and add the two cheap headers.** HIGH, Judge 6.

@@ -16,7 +16,7 @@ that writes was run.
 
 **The working tree moved during this review, again.** `git status` was clean
 when this pass started and by the end carried uncommitted edits to
-`JUDGE_SCORECARD.md`, `scripts/copy-lint.ts`, `artifacts/proof/proofs.json`,
+`docs/history/JUDGE_SCORECARD.md`, `scripts/copy-lint.ts`, `artifacts/proof/proofs.json`,
 `artifacts/hydra/cloud-parity.json` and `artifacts/mcp/stdio-timings.txt`, none
 of them made by this review. Two findings below turn on that, finding 3 and
 NEW-1, and both are reported against **both** states so it is clear which is
@@ -43,7 +43,7 @@ npm run copy:lint             47 files, 0 findings, exit 0  after the linter was
 |---|---|---|---|
 | 1 | README says the deployment answers from a recorded snapshot | **FIXED** | `README.md:37-49` now reads "it answers live from HydraDB Cloud", and keeps a paragraph saying what it used to say and why that changed. `curl /api/health` returns `HydraDB Cloud, database lacuna, collection backend` with all four checks `pass`. Every `/api/ask` call in this pass returned `source_state: live`. |
 | 2 | Harness components absent | **STILL OPEN**, now disclosed | Greps across `src api scripts web/src` for `runstate\|run_state\|RunState`, `capability.?manifest\|CapabilityManifest`, `trajectory`, and `progressive.?hydrat\|hydration` all return nothing. `budget` still hits only `src/corpus/predicates.ts` (the `budget_code` predicate), `src/corpus/types.ts`, `src/snapshot/serve.ts` and the Chrome flag in `scripts/social-card.ts`. The code gap is unchanged. What is new is `docs/HARNESS_CONFORMANCE_MATRIX.md`, scoring ten capabilities as six ABSENT, four PARTIAL, none IMPLEMENTED, and stating "No row in this table is fully met." |
-| 3 | `JUDGE_SCORECARD.md` false on soak and on the model provider | **FIXED in the working tree, NOT YET COMMITTED** | The soak half is fixed and committed: lines 34-39 describe the soak run and cite `artifacts/soak/soak.json`. The model half is fixed only in the uncommitted working copy, which says one provider is configured with six models CONNECTED, and adds a paragraph recording that the line has now been wrong in both directions. `git show HEAD:JUDGE_SCORECARD.md` still reads "**The deployment has no model provider configured at all**" at line 23 and "970 unit tests" at line 12, and production contradicts both: `/api/demo/model` returns `{"label":"ALLAM-2-7B · CLOUD"}` and `/api/demo/models` returns six Groq rows, `state: CONNECTED`, `lat: 83 ms`. **Commit this or the committed scorecard is false in the opposite direction.** The route count is fixed and committed: eighteen app routes plus four public paths, and `artifacts/route-audit/routes.json` records `"routes": 22`, `"checks": 198`, with `/docs` dropped from `APP_ROUTES` under a comment closing the class rather than the instance. |
+| 3 | `docs/history/JUDGE_SCORECARD.md` false on soak and on the model provider | **FIXED in the working tree, NOT YET COMMITTED** | The soak half is fixed and committed: lines 34-39 describe the soak run and cite `artifacts/soak/soak.json`. The model half is fixed only in the uncommitted working copy, which says one provider is configured with six models CONNECTED, and adds a paragraph recording that the line has now been wrong in both directions. `git show HEAD:docs/history/JUDGE_SCORECARD.md` still reads "**The deployment has no model provider configured at all**" at line 23 and "970 unit tests" at line 12, and production contradicts both: `/api/demo/model` returns `{"label":"ALLAM-2-7B · CLOUD"}` and `/api/demo/models` returns six Groq rows, `state: CONNECTED`, `lat: 83 ms`. **Commit this or the committed scorecard is false in the opposite direction.** The route count is fixed and committed: eighteen app routes plus four public paths, and `artifacts/route-audit/routes.json` records `"routes": 22`, `"checks": 198`, with `/docs` dropped from `APP_ROUTES` under a comment closing the class rather than the instance. |
 | 4 | Three disproved entries in `docs/CLAIMS.json` | **FIXED** | All three rewritten, each carrying a `caveat` recording the old wording rather than silently correcting it. `no-runtime-dependencies` now says two and names them. `no-client-script` is now scoped `"src/view only, not the deployment"` and states the deployment's real `script-src 'self'`. `deployment` now says live from HydraDB Cloud. See NEW-3: a fourth entry went stale today. |
 | 5 | `RELEASE_GATE.md` "no invented operational strings" vs the served bundle | **FIXED** | Line 140 is rescoped to "no invented operational strings **in the terminal block**", and line 141 is a new row reading "still there, and labelled rather than removed", naming `@lacuna/sdk` and `POST /v1/query`. Checked against the served bundle `/assets/index-CrRJVv-f.js`: `@lacuna/sdk` 1, `POST /v1/query` 1, `context.pack` 1, `handoff` 4, `trace_id` 10, `context_pack_id` 4, `acme` 6. Those are still present, which is now exactly what the table says. |
 | 6 | `docs/EVIDENCE_INDEX.md` says the contract suite skips rather than fails | **FIXED** | Line 62 now reads "**fails rather than skips**". Matches all four headers under `tests/contract/`. The same file has other problems, see NEW-2. |
@@ -52,7 +52,7 @@ npm run copy:lint             47 files, 0 findings, exit 0  after the linter was
 | 9 | Connectors marks "Custom ingestion" AVAILABLE | **FIXED** | `web/src/design/connectors.ts:48` is now `{ n: 'Custom ingestion', st: 'PLANNED' }`. All sixteen rows are PLANNED. The file header records why the old status was wrong. |
 | 10 | No claim extraction from text, and the README does not say so | **FIXED** | `README.md:28-35` states it in the thesis section: "point this at a folder of somebody else's meeting notes today and there is no step that turns those sentences into claims", and says it is deliberately not faked. |
 | 11 | `foxglove` returns `out_of_scope`, which is false about the corpus | **FIXED** | Tested live through the CSRF handshake. `Foxglove`, `foxglove`, `FOXGLOVE` and `FoXgLoVe` all return `ANSWERED` / `"Stonecrop"` / 1 evidence / `source_state: live`. `Redshank` returns `NO_EVIDENCE` / `out_of_scope` in both casings, so a true refusal still refuses. `Fox`, `Lowbanl` and `foxgloves` also refuse. Two costs and one hole came with it, see NEW-4 and NEW-6. |
-| 12 | The production store performs no server-side graph operation | **PARTIAL** | The recommended smallest fix was made and works: `/api/demo/relations` returns `{"available":true,"ms":67,...}` with 47 normalised relations carrying predicate, confidence and the source sentence, rendered on the HydraDB screen. The answer path is unchanged. `src/hydra/cloud-source.ts` still issues only `GET /context/inspect id=...` (lines 62 and 96) and traversal is still the loop in `src/retrieval/blast.ts`. `JUDGE_SCORECARD.md:50-55` states this accurately rather than claiming otherwise. |
+| 12 | The production store performs no server-side graph operation | **PARTIAL** | The recommended smallest fix was made and works: `/api/demo/relations` returns `{"available":true,"ms":67,...}` with 47 normalised relations carrying predicate, confidence and the source sentence, rendered on the HydraDB screen. The answer path is unchanged. `src/hydra/cloud-source.ts` still issues only `GET /context/inspect id=...` (lines 62 and 96) and traversal is still the loop in `src/retrieval/blast.ts`. `docs/history/JUDGE_SCORECARD.md:50-55` states this accurately rather than claiming otherwise. |
 
 ---
 
@@ -195,7 +195,7 @@ Two problems in the file whose job is to make every number checkable.
 First, the counts. Line 53 reads `| 893 unit tests over 39 files | Said in SUBMISSION, JUDGE_SCORECARD, RULES_MATRIX |`
 and line 54 reads `| 50 contract tests over 3 files |`. The live number measured
 in this pass is 1023 over 51 files. `RELEASE_GATE.md:16` says 1023 over 51 and
-`JUDGE_SCORECARD.md:12` says 1023, so the attribution on line 53 now points at a
+`docs/history/JUDGE_SCORECARD.md:12` says 1023, so the attribution on line 53 now points at a
 document that says something else. Meanwhile `docs/END_TO_END_MATRIX.md:68`
 says "1016 passed, 50 files". That is still **three different unit counts in
 three documents**, which is the finding the first panel raised; the fix pass
@@ -375,7 +375,7 @@ to repair: every item in that list is prose or JSON, needs no redeploy, and
 cannot break the product.
 
 There is a sharper version of the same point, and it is the thing to act on
-first. **Commit the working tree.** Right now the committed `JUDGE_SCORECARD.md`
+first. **Commit the working tree.** Right now the committed `docs/history/JUDGE_SCORECARD.md`
 says the deployment has no model provider configured at all, which production
 disproves in one curl, and the committed `scripts/copy-lint.ts` fails a gate two
 documents call green. Both are already fixed on disk. A judge clones the

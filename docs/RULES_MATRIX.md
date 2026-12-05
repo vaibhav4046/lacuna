@@ -31,7 +31,7 @@ here.
 | Trigger | Prevention | Status |
 |---|---|---|
 | Work started before August 12, 2026 | Fresh repository, `git init` on 2026-08-12. No pre-hackathon code, assets, or history imported from any prior project. Full history is inspectable and unmodified | done |
-| Missing or private GitHub repository | Public at <https://github.com/vaibhav4046/lacuna> since 2026-08-13. Check with `git ls-remote --heads https://github.com/vaibhav4046/lacuna`; the route it took is item 2 in [NEEDS_VAIBHAV.md](../NEEDS_VAIBHAV.md) | done |
+| Missing or private GitHub repository | Public at <https://github.com/vaibhav4046/lacuna> since 2026-08-13. Check with `git ls-remote --heads https://github.com/vaibhav4046/lacuna`; the route it took is item 2 in [docs/history/NEEDS_VAIBHAV.md](history/NEEDS_VAIBHAV.md) | done |
 | No open-source license in the repository | `LICENSE`, canonical Apache-2.0 text fetched from apache.org | done |
 | Missing demo video | No accepted V10 master or public YouTube link exists; the 179-second V8 candidate was rejected | in progress |
 | HydraDB not used meaningfully | HydraDB is the storage and traversal engine for the evidence graph. The answer path is four graph reads and no similarity score, itemised in [HYDRADB_INTEGRATION.md](HYDRADB_INTEGRATION.md), executed against a live node by the contract suite. See also ADR 0002 and the HydraDB proof panel | done |
@@ -93,7 +93,7 @@ are disclosed.
 Five published criteria, plus what the rules say a strong submission has.
 
 Per-criterion evidence and status live in
-[`JUDGE_SCORECARD.md`](../JUDGE_SCORECARD.md), which is the file a judge should
+[`docs/history/JUDGE_SCORECARD.md`](history/JUDGE_SCORECARD.md), which is the file a judge should
 open. The summary:
 
 | Criterion | What Lacuna leans on |

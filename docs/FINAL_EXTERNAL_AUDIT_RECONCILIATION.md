@@ -193,7 +193,7 @@ reached.
 **Status.** ALREADY_FIXED in the README, STILL_BROKEN where it mattered most.
 
 An earlier review caught this in `README.md` and it was corrected there.
-`docs/SUBMISSION.md` field 5 and `NEEDS_VAIBHAV.md` item 5 were missed, and
+`docs/SUBMISSION.md` field 5 and `docs/history/NEEDS_VAIBHAV.md` item 5 were missed, and
 those are the text about to be pasted into the submission form. They said the
 deployment answers from a recorded snapshot; it answers live from HydraDB
 Cloud, which `curl /api/health` shows in one line. Both corrected.

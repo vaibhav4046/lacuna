@@ -218,6 +218,6 @@ reader who saw one and then the other would reasonably expect the same data.
   came out of.
 - [docs/END_TO_END_MATRIX.md](END_TO_END_MATRIX.md), every surface and what was
   actually exercised on it.
-- [RELEASE_GATE.md](../RELEASE_GATE.md), the gates and their commands.
+- [RELEASE_GATE.md](history/RELEASE_GATE.md), the gates and their commands.
 - [docs/adr/0002-temporal-evidence-graph.md](adr/0002-temporal-evidence-graph.md),
   why the graph is shaped this way.

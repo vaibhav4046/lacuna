@@ -3,7 +3,7 @@
 Every claim the card and the two captions make, and the thing that backs it.
 A claim with no artifact behind it does not go in the post.
 
-Recorded 2026-08-19, against the release tagged in `RELEASE_GATE.md`.
+Recorded 2026-08-19, against the release tagged in `docs/history/RELEASE_GATE.md`.
 
 ## On the card
 

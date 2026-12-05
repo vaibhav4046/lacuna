@@ -432,5 +432,5 @@ are not implemented, and no partial scaffolding for them exists in the tree.
 - [docs/ARCHITECTURE_INVARIANTS.md](ARCHITECTURE_INVARIANTS.md), what holds it
   in place.
 - [docs/CONTRACT_OWNERSHIP.md](CONTRACT_OWNERSHIP.md), who owns each contract.
-- [RELEASE_GATE.md](../RELEASE_GATE.md), including its own "Not green, and
+- [RELEASE_GATE.md](history/RELEASE_GATE.md), including its own "Not green, and
   named" list, which records other things considered and not started.

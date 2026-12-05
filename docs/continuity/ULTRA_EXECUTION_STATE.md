@@ -120,7 +120,7 @@ for a sampled entity and for the index.
 - **The local node's write path broke** and was recovered by rebuilding the
   store from the seed. D-123.
 - **The film was rebuilt** with the continuity transcript in it. 148.5s.
-- `RELEASE_GATE.md` holds every gate and its output. `docs/history/JUDGE_SCORECARD.md`
+- `docs/history/RELEASE_GATE.md` holds every gate and its output. `docs/history/JUDGE_SCORECARD.md`
   scores the five published dimensions and names the weakest.
 
 Tag: `v7-freeze`.

@@ -12,6 +12,7 @@
     "lacuna": "bin/lacuna.js"
   },
   "scripts": {
+    "verify": "npm ci && npm --prefix web ci && npm run typecheck && npm run build && npm run test:verified",
     "typecheck": "tsc --noEmit",
     "build": "npm --prefix web run build",
     "web": "npm --prefix web run dev",

@@ -47,7 +47,7 @@ process.stdout.write(`${expected.length} test files under ${dir}\n\n`);
 rmSync(report, { force: true });
 const run = spawnSync(
   process.execPath,
-  [`${ROOT}node_modules/vitest/vitest.mjs`, 'run', dir, '--reporter=json', `--outputFile=${report}`],
+  [`${ROOT}node_modules/vitest/vitest.mjs`, 'run', dir, '--reporter=default', '--reporter=json', `--outputFile=${report}`],
   {
     cwd: ROOT,
     stdio: ['ignore', 'inherit', 'inherit'],

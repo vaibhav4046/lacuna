@@ -109,7 +109,8 @@ need a live HydraDB node and were not run again for this table. See the committe
 - The Cloud and self-hosted HydraDB adapters are different execution paths.
 - `npm run verify` and CI do not run the contract tests. Those need a live HydraDB node.
 - On the Ask screen, a withdrawn statement shows as `NO EVIDENCE`. It does not say that the statement was withdrawn. The judge view does.
-- `npm audit --omit=dev` reports 10 vulnerabilities (2 critical, 4 high, 4 moderate) on 2026-12-22.
+- On 2026-12-22, `npm audit --omit=dev` at the root reports 10 vulnerabilities (2 critical, 4 high,
+  4 moderate). The same command in `web/` reports 2 more (1 high, 1 moderate).
 - [V10_RELEASE_STATUS.md](docs/V10_RELEASE_STATUS.md) records the dated release status, with a worker-thread parser flake seen on some serial runs.
 
 ## What ships
@@ -132,8 +133,9 @@ boundary and all current caveats live in
 
 ### Reproduce the resolver without a database
 
-This path uses the checked-in HydraDB response snapshot. It needs Node.js 20.11
-or newer. It does not need a token or an external service after the install.
+This path uses the checked-in HydraDB response snapshot. It needs Node.js 20.19
+or a later 20 release, or Node.js 22.12 or newer. Vite sets this minimum. It does not need a token
+or an external service after the install.
 
 ```bash
 git clone https://github.com/vaibhav4046/lacuna.git
@@ -152,7 +154,7 @@ Open <http://127.0.0.1:3015>.
 
 Requirements:
 
-- Node.js 20.11 or newer
+- Node.js 20.19 or a later 20 release, or 22.12 or newer
 - a HydraDB node built from the upstream revision pinned in
   [SOURCE_LOG.md](docs/SOURCE_LOG.md)
 

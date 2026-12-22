@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="https://lacuna-five.vercel.app/explore"><strong>Try the live workspace</strong></a>
+  · <a href="#60-second-demo">60-second demo</a>
   · <a href="#quickstart">Quickstart</a>
   · <a href="docs/EVIDENCE_INDEX.md">Evidence</a>
   · <a href="docs/MCP.md">MCP</a>
@@ -24,36 +25,92 @@ support an answer.
 
 The project is open source under Apache-2.0.
 
-## Try the failure cases first
+## The problem
 
-The public workspace is read-only and requires no account:
-
-| Ask | What Lacuna should show |
-| --- | --- |
-| `what does token-forge depend on?` | A current answer with exact evidence |
-| `who is the runbook owner for billing-gate?` | Two conflicting sources and a refusal to choose silently |
-| `when does Lowbank launch?` | A statement that was later withdrawn |
-| `what is the connection pool size for Foxglove?` | That nobody ever stated it |
-
-Open the [live workspace](https://lacuna-five.vercel.app/explore) or the
-[six-outcome judge view](https://lacuna-five.vercel.app/judge).
-
-## Why another memory layer?
-
-Most agent memory stacks reduce history to nearby text chunks. That is useful
-for recall, but similarity does not answer the questions that determine whether
-a memory is safe to use:
+Most agent memory stacks reduce history to nearby text chunks. That helps recall.
+But similarity does not tell you if a memory is safe to use:
 
 - Is this claim still current?
-- Was it replaced by a later statement?
+- Did a later statement replace it?
 - Do two sources disagree?
 - Which exact sentence supports the answer?
-- Was the fact never stated at all?
+- Did anyone ever state the fact?
 
-Lacuna stores an immutable evidence graph. Corrections create `SUPERSEDES`
-relationships instead of deleting the old claim. Retrieval applies bounded
-temporal and relationship policy, returns the proof path, and emits a typed
+Lacuna stores an immutable evidence graph. A correction adds a `SUPERSEDES`
+relationship and does not delete the old claim. Retrieval applies a bounded
+temporal and relationship policy. It returns the proof path, or a typed
 abstention when the graph cannot justify an answer.
+
+## 60-second demo
+
+No account is necessary. The public workspace is read-only.
+
+1. Open [the Ask screen](https://lacuna-five.vercel.app/explore/ask).
+2. Select the sample questions below the input, one at a time.
+
+| Sample question | What the screen shows |
+| --- | --- |
+| `token-forge · depends on` | `ANSWERED`, with the supporting sources |
+| `Foxglove · beta partner` | `ANSWERED` with the current value. The old value stays in history |
+| `billing-gate · runbook owner` | `CONFLICT`. The sources disagree, so Lacuna does not choose |
+| `Lowbank · launch date` | `NO EVIDENCE`. The [judge view](https://lacuna-five.vercel.app/judge) shows that the statement was withdrawn |
+| `Foxglove · connection pool size` | `NO EVIDENCE`. Nobody stated it |
+
+The [six-outcome judge view](https://lacuna-five.vercel.app/judge) computes the
+answers when the page loads and shows them together.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Sources and transcripts] --> B[Bounded extractor]
+    B --> C[Immutable claims + evidence spans]
+    C --> D[HydraDB persistence]
+    D --> E[Temporal and relationship resolver]
+    E --> F[Answer + proof path]
+    E --> G[Typed abstention]
+    F --> H[Web]
+    F --> I[CLI]
+    F --> J[MCP]
+    G --> H
+    G --> I
+    G --> J
+```
+
+The production Cloud adapter and the self-hosted graph adapter do real but
+different work. The Cloud answer path fetches deterministic records and applies
+Lacuna's temporal policy in application code. The self-hosted adapter executes
+bounded Cypher over native nodes and edges. They are deliberately documented as
+separate evidence boundaries.
+
+Read the complete architecture in
+[ARCHITECTURE_FINAL.md](docs/ARCHITECTURE_FINAL.md) and its invariants in
+[ARCHITECTURE_INVARIANTS.md](docs/ARCHITECTURE_INVARIANTS.md).
+
+## Measured results
+
+Measured on 2026-12-22. Each row names the command that gives the result.
+
+| Command | Result |
+| --- | --- |
+| `npm run verify` (fresh clone, Windows 11, Node 24) | Typecheck and web build passed. 2408 of 2408 unit tests passed, 128 of 128 files reported |
+| `npm run smoke:demo -- https://lacuna-five.vercel.app` | 32 of 32 gates passed |
+| `npm run smoke:mcp -- https://lacuna-five.vercel.app` | 21 of 21 gates passed |
+
+The smoke commands test the live deployment from outside. Retrieval benchmarks
+need a live HydraDB node and were not run again for this table. See the committed
+[benchmark report](docs/BENCHMARKS.md) and its limits.
+
+## Limits
+
+- The production extractor reads a bounded set of sentence frames, not arbitrary English.
+- A sentence outside those frames produces no claim rather than a guess.
+- The public preview is read-only. Authenticated workspace writes have separate auth and CSRF boundaries.
+- The Cloud and self-hosted HydraDB adapters are different execution paths.
+- `npm run verify` and CI do not run the contract tests. Those need a live HydraDB node.
+- On the Ask screen, a withdrawn statement shows as `NO EVIDENCE`. It does not say that the statement was withdrawn. The judge view does.
+- `npm audit --omit=dev` reports 10 vulnerabilities (2 critical, 4 high, 4 moderate) on 2026-12-22.
+- [V10_RELEASE_STATUS.md](docs/V10_RELEASE_STATUS.md) records the dated release status, with a worker-thread parser flake seen on some serial runs.
 
 ## What ships
 
@@ -75,18 +132,19 @@ boundary and all current caveats live in
 
 ### Reproduce the resolver without a database
 
-This path uses the checked-in HydraDB response snapshot. It is the quickest way
-to inspect the product and run the tests without a token or external service.
+This path uses the checked-in HydraDB response snapshot. It needs Node.js 20.11
+or newer. It does not need a token or an external service after the install.
 
 ```bash
 git clone https://github.com/vaibhav4046/lacuna.git
 cd lacuna
-npm ci
-npm --prefix web ci
-npm test
-npm run typecheck
+npm run verify
 npm run serve:snapshot
 ```
+
+`npm run verify` installs the root and `web/` dependencies. Then it runs the
+typecheck, the web build and the unit suite. It fails if a test file reports no
+result.
 
 Open <http://127.0.0.1:3015>.
 
@@ -137,34 +195,6 @@ Exact ChatGPT, Claude, Claude Code, Cursor, Grok Bot, REST and CLI instructions 
 claims that every client has completed an external verification run; the
 release-status document records what has actually been proven.
 
-## Architecture
-
-```mermaid
-flowchart LR
-    A[Sources and transcripts] --> B[Bounded extractor]
-    B --> C[Immutable claims + evidence spans]
-    C --> D[HydraDB persistence]
-    D --> E[Temporal and relationship resolver]
-    E --> F[Answer + proof path]
-    E --> G[Typed abstention]
-    F --> H[Web]
-    F --> I[CLI]
-    F --> J[MCP]
-    G --> H
-    G --> I
-    G --> J
-```
-
-The production Cloud adapter and the self-hosted graph adapter do real but
-different work. The Cloud answer path fetches deterministic records and applies
-Lacuna's temporal policy in application code. The self-hosted adapter executes
-bounded Cypher over native nodes and edges. They are deliberately documented as
-separate evidence boundaries.
-
-Read the complete architecture in
-[ARCHITECTURE_FINAL.md](docs/ARCHITECTURE_FINAL.md) and its invariants in
-[ARCHITECTURE_INVARIANTS.md](docs/ARCHITECTURE_INVARIANTS.md).
-
 ## Evidence, not benchmark theatre
 
 Start with these documents:
@@ -178,14 +208,6 @@ Start with these documents:
 The generated 64-question evaluation is a deterministic repository correctness
 check. It is **not** an official LongMemEval score. Lacuna currently has no
 official LongMemEval answer/judge score.
-
-## Honest limits
-
-- The production extractor reads a bounded set of sentence frames, not arbitrary English.
-- A sentence outside those frames produces no claim rather than a guess.
-- The public preview is read-only; authenticated workspace writes have separate auth and CSRF boundaries.
-- The Cloud and self-hosted HydraDB adapters must not be described as the same execution path.
-- The exact current test status, including the worker-thread parser isolation flake observed on some serial runs, is recorded in [V10_RELEASE_STATUS.md](docs/V10_RELEASE_STATUS.md).
 
 ## Background
 

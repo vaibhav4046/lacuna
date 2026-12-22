@@ -33,21 +33,14 @@ Requirements: Node.js 20.11 or newer.
 ```bash
 git clone https://github.com/vaibhav4046/lacuna.git
 cd lacuna
-npm ci
+npm run verify
 ```
 
-The unit suite and typecheck do not require a database:
+`npm run verify` installs the root and `web/` dependencies. Then it runs the
+typecheck, the web build and the unit suite. None of these need a database. The
+command replaces `node_modules` in both directories.
 
-```bash
-npm test
-npm run typecheck
-```
-
-Build the web application:
-
-```bash
-npm run build
-```
+For a fast loop after the first run, use `npm test` and `npm run typecheck`.
 
 Run the checked-in snapshot without a HydraDB token:
 

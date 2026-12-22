@@ -21,8 +21,6 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             web/package-lock.json
-      - run: npm ci
-      # Some unit tests import web/ modules, which resolve react from web/node_modules.
-      - run: npm --prefix web ci
-      # Unit tests only. The contract suite needs a live HydraDB node.
-      - run: npm test
+      # The same command a fresh clone uses: both installs, typecheck, web build, unit tests.
+      # The contract suite needs a live HydraDB node, so it does not run here.
+      - run: npm run verify
